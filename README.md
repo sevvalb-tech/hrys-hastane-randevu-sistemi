@@ -23,9 +23,18 @@ Tablolar: `hastalar`, `doktorlar`, `hastaneler`, `poliklinikler`, `randevular`, 
 
 ## Çalıştırma
 
-1. SQL Server'da `HRYS` adlı veritabanını oluştur. Tablo yapısı `HRYSModel.edmx` dosyasındadır.
-2. `App.config` içindeki `data source` değerini kendi SQL Server adınla değiştir.
+Gerekenler: Windows, Visual Studio (.NET masaüstü geliştirme), SQL Server Express ve SQL Server Management Studio.
+
+1. `veritabani/HRYS.sql` dosyasını Management Studio'da aç ve çalıştır. `HRYS` veritabanını, tabloları ve örnek verileri oluşturur.
+2. SQL Server adın `.\SQLEXPRESS` değilse `HRYS/App.config` içindeki `data source` değerini kendi sunucu adınla değiştir.
 3. `HRYS.sln` dosyasını Visual Studio'da aç, NuGet paketlerini geri yükle ve çalıştır.
+
+Örnek kullanıcılar (parola: `demo123`):
+
+| Rol | Kullanıcı adı |
+| --- | --- |
+| Doktor | `doktor` |
+| Hasta | `hasta` |
 
 ## Not
 
