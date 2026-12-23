@@ -25,7 +25,7 @@ Tablolar: `hastalar`, `doktorlar`, `hastaneler`, `poliklinikler`, `randevular`, 
 
 1. SQL Server'da `HRYS` adlı veritabanını oluştur. Tablo yapısı `HRYSModel.edmx` dosyasındadır.
 2. `App.config` içindeki `data source` değerini kendi SQL Server adınla değiştir.
-3. `gorselprogramlama_sinav.sln` dosyasını Visual Studio'da aç, NuGet paketlerini geri yükle ve çalıştır.
+3. `HRYS.sln` dosyasını Visual Studio'da aç, NuGet paketlerini geri yükle ve çalıştır.
 
 ## Not
 
