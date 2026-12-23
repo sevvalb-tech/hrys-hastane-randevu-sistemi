@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="94bbaef484654782a3075740e012118e" Name="Diagram1">
+        <EntityTypeShape EntityType="HRYSModel.doktorlar" Width="1.5" PointX="3" PointY="1" />
+        <EntityTypeShape EntityType="HRYSModel.hastalar" Width="1.5" PointX="7.875" PointY="5.125" />
+        <EntityTypeShape EntityType="HRYSModel.hastaneler" Width="1.5" PointX="0.75" PointY="1.375" />
+        <EntityTypeShape EntityType="HRYSModel.kan_grupları" Width="1.5" PointX="9.75" PointY="5.875" />
+        <EntityTypeShape EntityType="HRYSModel.muayenekayit" Width="1.5" PointX="7.5" PointY="1.375" />
+        <EntityTypeShape EntityType="HRYSModel.poliklinikler" Width="1.5" PointX="0.75" PointY="5.5" />
+        <EntityTypeShape EntityType="HRYSModel.randevular" Width="1.5" PointX="5.25" PointY="1" />
+        <EntityTypeShape EntityType="HRYSModel.receteler" Width="1.5" PointX="9.75" PointY="1.5" />
+        <AssociationConnector Association="HRYSModel.FK_doktorlar_hastaneler" />
+        <AssociationConnector Association="HRYSModel.FK_doktorlar_poliklinikler" />
+        <AssociationConnector Association="HRYSModel.FK_randevular_doktorlar" />
+        <AssociationConnector Association="HRYSModel.FK_hastalar_kan_grupları" />
+        <AssociationConnector Association="HRYSModel.FK_randevular_hastalar" />
+        <AssociationConnector Association="HRYSModel.FK_randevular_hastaneler" />
+        <AssociationConnector Association="HRYSModel.FK_muayenekayit_randevular" />
+        <AssociationConnector Association="HRYSModel.FK_receteler_muayenekayit" />
+        <EntityTypeShape EntityType="HRYSModel.roller" Width="1.5" PointX="3.625" PointY="4.25" />
+        <EntityTypeShape EntityType="HRYSModel.kullanicilar" Width="1.5" PointX="5.625" PointY="4.25" />
+        <AssociationConnector Association="HRYSModel.FK_kullanicilar_roller" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

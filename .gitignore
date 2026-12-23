@@ -1,0 +1,10 @@
+.vs/
+bin/
+obj/
+packages/
+*.user
+*.suo
+
+# Hasta fotoğrafları TC kimlik numarasıyla kaydediliyor, repoya eklenmez
+**/profiller/*
+!**/profiller/kadınanonim.jpg

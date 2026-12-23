@@ -1,0 +1,636 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="HRYSModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="doktorlar">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="AdSoyad" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="TC" Type="nvarchar" MaxLength="11" Nullable="false" />
+          <Property Name="PoliklinikId" Type="int" Nullable="false" />
+          <Property Name="HastaneId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="hastalar">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AdSoyad" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="TC" Type="nvarchar" MaxLength="11" Nullable="false" />
+          <Property Name="DoğumTarihi" Type="date" Nullable="false" />
+          <Property Name="KanGrubuId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="hastaneler">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="Ad" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Adres" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="kan_grupları">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="Ad" Type="nvarchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="kullanicilar">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Kullanıcı_Adı" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Ad" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Parola" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="RolId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="muayenekayit">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RandevuId" Type="int" Nullable="false" />
+          <Property Name="Tanı" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="poliklinikler">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="Ad" Type="nvarchar" MaxLength="80" Nullable="false" />
+        </EntityType>
+        <EntityType Name="randevular">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HastaId" Type="int" Nullable="false" />
+          <Property Name="HastaneId" Type="int" />
+          <Property Name="DoktorId" Type="int" Nullable="false" />
+          <Property Name="RandevuTarihi" Type="smalldatetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="receteler">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MuayeneKayıtId" Type="int" Nullable="false" />
+          <Property Name="Tedavi" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="roller">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="Ad" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_doktorlar_hastaneler">
+          <End Role="hastaneler" Type="Self.hastaneler" Multiplicity="1" />
+          <End Role="doktorlar" Type="Self.doktorlar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="hastaneler">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="doktorlar">
+              <PropertyRef Name="HastaneId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_doktorlar_poliklinikler">
+          <End Role="poliklinikler" Type="Self.poliklinikler" Multiplicity="1" />
+          <End Role="doktorlar" Type="Self.doktorlar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="poliklinikler">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="doktorlar">
+              <PropertyRef Name="PoliklinikId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_hastalar_kan_grupları">
+          <End Role="kan_grupları" Type="Self.kan_grupları" Multiplicity="1" />
+          <End Role="hastalar" Type="Self.hastalar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="kan_grupları">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="hastalar">
+              <PropertyRef Name="KanGrubuId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_kullanicilar_roller">
+          <End Role="roller" Type="Self.roller" Multiplicity="1" />
+          <End Role="kullanicilar" Type="Self.kullanicilar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="roller">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="kullanicilar">
+              <PropertyRef Name="RolId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_muayenekayit_randevular">
+          <End Role="randevular" Type="Self.randevular" Multiplicity="1" />
+          <End Role="muayenekayit" Type="Self.muayenekayit" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="randevular">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="muayenekayit">
+              <PropertyRef Name="RandevuId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_randevular_doktorlar">
+          <End Role="doktorlar" Type="Self.doktorlar" Multiplicity="1" />
+          <End Role="randevular" Type="Self.randevular" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="doktorlar">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="randevular">
+              <PropertyRef Name="DoktorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_randevular_hastalar">
+          <End Role="hastalar" Type="Self.hastalar" Multiplicity="1" />
+          <End Role="randevular" Type="Self.randevular" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="hastalar">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="randevular">
+              <PropertyRef Name="HastaId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_randevular_hastaneler">
+          <End Role="hastaneler" Type="Self.hastaneler" Multiplicity="0..1" />
+          <End Role="randevular" Type="Self.randevular" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="hastaneler">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="randevular">
+              <PropertyRef Name="HastaneId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_receteler_muayenekayit">
+          <End Role="muayenekayit" Type="Self.muayenekayit" Multiplicity="1" />
+          <End Role="receteler" Type="Self.receteler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="muayenekayit">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="receteler">
+              <PropertyRef Name="MuayeneKayıtId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="HRYSModelStoreContainer">
+          <EntitySet Name="doktorlar" EntityType="Self.doktorlar" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="hastalar" EntityType="Self.hastalar" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="hastaneler" EntityType="Self.hastaneler" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="kan_grupları" EntityType="Self.kan_grupları" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="kullanicilar" EntityType="Self.kullanicilar" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="muayenekayit" EntityType="Self.muayenekayit" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="poliklinikler" EntityType="Self.poliklinikler" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="randevular" EntityType="Self.randevular" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="receteler" EntityType="Self.receteler" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="roller" EntityType="Self.roller" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_doktorlar_hastaneler" Association="Self.FK_doktorlar_hastaneler">
+            <End Role="hastaneler" EntitySet="hastaneler" />
+            <End Role="doktorlar" EntitySet="doktorlar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_doktorlar_poliklinikler" Association="Self.FK_doktorlar_poliklinikler">
+            <End Role="poliklinikler" EntitySet="poliklinikler" />
+            <End Role="doktorlar" EntitySet="doktorlar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_hastalar_kan_grupları" Association="Self.FK_hastalar_kan_grupları">
+            <End Role="kan_grupları" EntitySet="kan_grupları" />
+            <End Role="hastalar" EntitySet="hastalar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_kullanicilar_roller" Association="Self.FK_kullanicilar_roller">
+            <End Role="roller" EntitySet="roller" />
+            <End Role="kullanicilar" EntitySet="kullanicilar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_muayenekayit_randevular" Association="Self.FK_muayenekayit_randevular">
+            <End Role="randevular" EntitySet="randevular" />
+            <End Role="muayenekayit" EntitySet="muayenekayit" />
+          </AssociationSet>
+          <AssociationSet Name="FK_randevular_doktorlar" Association="Self.FK_randevular_doktorlar">
+            <End Role="doktorlar" EntitySet="doktorlar" />
+            <End Role="randevular" EntitySet="randevular" />
+          </AssociationSet>
+          <AssociationSet Name="FK_randevular_hastalar" Association="Self.FK_randevular_hastalar">
+            <End Role="hastalar" EntitySet="hastalar" />
+            <End Role="randevular" EntitySet="randevular" />
+          </AssociationSet>
+          <AssociationSet Name="FK_randevular_hastaneler" Association="Self.FK_randevular_hastaneler">
+            <End Role="hastaneler" EntitySet="hastaneler" />
+            <End Role="randevular" EntitySet="randevular" />
+          </AssociationSet>
+          <AssociationSet Name="FK_receteler_muayenekayit" Association="Self.FK_receteler_muayenekayit">
+            <End Role="muayenekayit" EntitySet="muayenekayit" />
+            <End Role="receteler" EntitySet="receteler" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="HRYSModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="HRYSEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="doktorlar" EntityType="HRYSModel.doktorlar" />
+          <EntitySet Name="hastalar" EntityType="HRYSModel.hastalar" />
+          <EntitySet Name="hastaneler" EntityType="HRYSModel.hastaneler" />
+          <EntitySet Name="kan_grupları" EntityType="HRYSModel.kan_grupları" />
+          <EntitySet Name="muayenekayit" EntityType="HRYSModel.muayenekayit" />
+          <EntitySet Name="poliklinikler" EntityType="HRYSModel.poliklinikler" />
+          <EntitySet Name="randevular" EntityType="HRYSModel.randevular" />
+          <EntitySet Name="receteler" EntityType="HRYSModel.receteler" />
+          <AssociationSet Name="FK_doktorlar_hastaneler" Association="HRYSModel.FK_doktorlar_hastaneler">
+            <End Role="hastaneler" EntitySet="hastaneler" />
+            <End Role="doktorlar" EntitySet="doktorlar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_doktorlar_poliklinikler" Association="HRYSModel.FK_doktorlar_poliklinikler">
+            <End Role="poliklinikler" EntitySet="poliklinikler" />
+            <End Role="doktorlar" EntitySet="doktorlar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_randevular_doktorlar" Association="HRYSModel.FK_randevular_doktorlar">
+            <End Role="doktorlar" EntitySet="doktorlar" />
+            <End Role="randevular" EntitySet="randevular" />
+          </AssociationSet>
+          <AssociationSet Name="FK_hastalar_kan_grupları" Association="HRYSModel.FK_hastalar_kan_grupları">
+            <End Role="kan_grupları" EntitySet="kan_grupları" />
+            <End Role="hastalar" EntitySet="hastalar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_randevular_hastalar" Association="HRYSModel.FK_randevular_hastalar">
+            <End Role="hastalar" EntitySet="hastalar" />
+            <End Role="randevular" EntitySet="randevular" />
+          </AssociationSet>
+          <AssociationSet Name="FK_randevular_hastaneler" Association="HRYSModel.FK_randevular_hastaneler">
+            <End Role="hastaneler" EntitySet="hastaneler" />
+            <End Role="randevular" EntitySet="randevular" />
+          </AssociationSet>
+          <AssociationSet Name="FK_muayenekayit_randevular" Association="HRYSModel.FK_muayenekayit_randevular">
+            <End Role="randevular" EntitySet="randevular" />
+            <End Role="muayenekayit" EntitySet="muayenekayit" />
+          </AssociationSet>
+          <AssociationSet Name="FK_receteler_muayenekayit" Association="HRYSModel.FK_receteler_muayenekayit">
+            <End Role="muayenekayit" EntitySet="muayenekayit" />
+            <End Role="receteler" EntitySet="receteler" />
+          </AssociationSet>
+          <EntitySet Name="roller" EntityType="HRYSModel.roller" />
+          <EntitySet Name="kullanicilar" EntityType="HRYSModel.kullanicilar" />
+          <AssociationSet Name="FK_kullanicilar_roller" Association="HRYSModel.FK_kullanicilar_roller">
+            <End Role="roller" EntitySet="roller" />
+            <End Role="kullanicilar" EntitySet="kullanicilar" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="doktorlar">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="AdSoyad" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TC" Type="String" Nullable="false" MaxLength="11" FixedLength="false" Unicode="true" />
+          <Property Name="PoliklinikId" Type="Int32" Nullable="false" />
+          <Property Name="HastaneId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="hastaneler" Relationship="HRYSModel.FK_doktorlar_hastaneler" FromRole="doktorlar" ToRole="hastaneler" />
+          <NavigationProperty Name="poliklinikler" Relationship="HRYSModel.FK_doktorlar_poliklinikler" FromRole="doktorlar" ToRole="poliklinikler" />
+          <NavigationProperty Name="randevular" Relationship="HRYSModel.FK_randevular_doktorlar" FromRole="doktorlar" ToRole="randevular" />
+        </EntityType>
+        <EntityType Name="hastalar">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AdSoyad" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TC" Type="String" Nullable="false" MaxLength="11" FixedLength="false" Unicode="true" />
+          <Property Name="DoğumTarihi" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="KanGrubuId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="kan_grupları" Relationship="HRYSModel.FK_hastalar_kan_grupları" FromRole="hastalar" ToRole="kan_grupları" />
+          <NavigationProperty Name="randevular" Relationship="HRYSModel.FK_randevular_hastalar" FromRole="hastalar" ToRole="randevular" />
+        </EntityType>
+        <EntityType Name="hastaneler">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="Ad" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Adres" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="doktorlar" Relationship="HRYSModel.FK_doktorlar_hastaneler" FromRole="hastaneler" ToRole="doktorlar" />
+          <NavigationProperty Name="randevular" Relationship="HRYSModel.FK_randevular_hastaneler" FromRole="hastaneler" ToRole="randevular" />
+        </EntityType>
+        <EntityType Name="kan_grupları">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="Ad" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="hastalar" Relationship="HRYSModel.FK_hastalar_kan_grupları" FromRole="kan_grupları" ToRole="hastalar" />
+        </EntityType>
+        <EntityType Name="muayenekayit">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RandevuId" Type="Int32" Nullable="false" />
+          <Property Name="Tanı" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="randevular" Relationship="HRYSModel.FK_muayenekayit_randevular" FromRole="muayenekayit" ToRole="randevular" />
+          <NavigationProperty Name="receteler" Relationship="HRYSModel.FK_receteler_muayenekayit" FromRole="muayenekayit" ToRole="receteler" />
+        </EntityType>
+        <EntityType Name="poliklinikler">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="Ad" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="doktorlar" Relationship="HRYSModel.FK_doktorlar_poliklinikler" FromRole="poliklinikler" ToRole="doktorlar" />
+        </EntityType>
+        <EntityType Name="randevular">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HastaId" Type="Int32" Nullable="false" />
+          <Property Name="HastaneId" Type="Int32" />
+          <Property Name="DoktorId" Type="Int32" Nullable="false" />
+          <Property Name="RandevuTarihi" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="doktorlar" Relationship="HRYSModel.FK_randevular_doktorlar" FromRole="randevular" ToRole="doktorlar" />
+          <NavigationProperty Name="hastalar" Relationship="HRYSModel.FK_randevular_hastalar" FromRole="randevular" ToRole="hastalar" />
+          <NavigationProperty Name="hastaneler" Relationship="HRYSModel.FK_randevular_hastaneler" FromRole="randevular" ToRole="hastaneler" />
+          <NavigationProperty Name="muayenekayit" Relationship="HRYSModel.FK_muayenekayit_randevular" FromRole="randevular" ToRole="muayenekayit" />
+        </EntityType>
+        <EntityType Name="receteler">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MuayeneKayıtId" Type="Int32" Nullable="false" />
+          <Property Name="Tedavi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="muayenekayit" Relationship="HRYSModel.FK_receteler_muayenekayit" FromRole="receteler" ToRole="muayenekayit" />
+        </EntityType>
+        <Association Name="FK_doktorlar_hastaneler">
+          <End Type="HRYSModel.hastaneler" Role="hastaneler" Multiplicity="1" />
+          <End Type="HRYSModel.doktorlar" Role="doktorlar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="hastaneler">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="doktorlar">
+              <PropertyRef Name="HastaneId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_doktorlar_poliklinikler">
+          <End Type="HRYSModel.poliklinikler" Role="poliklinikler" Multiplicity="1" />
+          <End Type="HRYSModel.doktorlar" Role="doktorlar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="poliklinikler">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="doktorlar">
+              <PropertyRef Name="PoliklinikId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_randevular_doktorlar">
+          <End Type="HRYSModel.doktorlar" Role="doktorlar" Multiplicity="1" />
+          <End Type="HRYSModel.randevular" Role="randevular" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="doktorlar">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="randevular">
+              <PropertyRef Name="DoktorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_hastalar_kan_grupları">
+          <End Type="HRYSModel.kan_grupları" Role="kan_grupları" Multiplicity="1" />
+          <End Type="HRYSModel.hastalar" Role="hastalar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="kan_grupları">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="hastalar">
+              <PropertyRef Name="KanGrubuId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_randevular_hastalar">
+          <End Type="HRYSModel.hastalar" Role="hastalar" Multiplicity="1" />
+          <End Type="HRYSModel.randevular" Role="randevular" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="hastalar">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="randevular">
+              <PropertyRef Name="HastaId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_randevular_hastaneler">
+          <End Type="HRYSModel.hastaneler" Role="hastaneler" Multiplicity="0..1" />
+          <End Type="HRYSModel.randevular" Role="randevular" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="hastaneler">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="randevular">
+              <PropertyRef Name="HastaneId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_muayenekayit_randevular">
+          <End Type="HRYSModel.randevular" Role="randevular" Multiplicity="1" />
+          <End Type="HRYSModel.muayenekayit" Role="muayenekayit" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="randevular">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="muayenekayit">
+              <PropertyRef Name="RandevuId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_receteler_muayenekayit">
+          <End Type="HRYSModel.muayenekayit" Role="muayenekayit" Multiplicity="1" />
+          <End Type="HRYSModel.receteler" Role="receteler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="muayenekayit">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="receteler">
+              <PropertyRef Name="MuayeneKayıtId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="roller">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="Ad" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="kullanicilar" Relationship="HRYSModel.FK_kullanicilar_roller" FromRole="roller" ToRole="kullanicilar" />
+        </EntityType>
+        <EntityType Name="kullanicilar">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Kullanıcı_Adı" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Ad" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Parola" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RolId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="roller" Relationship="HRYSModel.FK_kullanicilar_roller" FromRole="kullanicilar" ToRole="roller" />
+        </EntityType>
+        <Association Name="FK_kullanicilar_roller">
+          <End Type="HRYSModel.roller" Role="roller" Multiplicity="1" />
+          <End Type="HRYSModel.kullanicilar" Role="kullanicilar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="roller">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="kullanicilar">
+              <PropertyRef Name="RolId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="HRYSModelStoreContainer" CdmEntityContainer="HRYSEntities">
+          <EntitySetMapping Name="doktorlar">
+            <EntityTypeMapping TypeName="HRYSModel.doktorlar">
+              <MappingFragment StoreEntitySet="doktorlar">
+                <ScalarProperty Name="HastaneId" ColumnName="HastaneId" />
+                <ScalarProperty Name="PoliklinikId" ColumnName="PoliklinikId" />
+                <ScalarProperty Name="TC" ColumnName="TC" />
+                <ScalarProperty Name="AdSoyad" ColumnName="AdSoyad" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="hastalar">
+            <EntityTypeMapping TypeName="HRYSModel.hastalar">
+              <MappingFragment StoreEntitySet="hastalar">
+                <ScalarProperty Name="KanGrubuId" ColumnName="KanGrubuId" />
+                <ScalarProperty Name="DoğumTarihi" ColumnName="DoğumTarihi" />
+                <ScalarProperty Name="TC" ColumnName="TC" />
+                <ScalarProperty Name="AdSoyad" ColumnName="AdSoyad" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="hastaneler">
+            <EntityTypeMapping TypeName="HRYSModel.hastaneler">
+              <MappingFragment StoreEntitySet="hastaneler">
+                <ScalarProperty Name="Adres" ColumnName="Adres" />
+                <ScalarProperty Name="Ad" ColumnName="Ad" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="kan_grupları">
+            <EntityTypeMapping TypeName="HRYSModel.kan_grupları">
+              <MappingFragment StoreEntitySet="kan_grupları">
+                <ScalarProperty Name="Ad" ColumnName="Ad" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="muayenekayit">
+            <EntityTypeMapping TypeName="HRYSModel.muayenekayit">
+              <MappingFragment StoreEntitySet="muayenekayit">
+                <ScalarProperty Name="Tanı" ColumnName="Tanı" />
+                <ScalarProperty Name="RandevuId" ColumnName="RandevuId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="poliklinikler">
+            <EntityTypeMapping TypeName="HRYSModel.poliklinikler">
+              <MappingFragment StoreEntitySet="poliklinikler">
+                <ScalarProperty Name="Ad" ColumnName="Ad" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="randevular">
+            <EntityTypeMapping TypeName="HRYSModel.randevular">
+              <MappingFragment StoreEntitySet="randevular">
+                <ScalarProperty Name="RandevuTarihi" ColumnName="RandevuTarihi" />
+                <ScalarProperty Name="DoktorId" ColumnName="DoktorId" />
+                <ScalarProperty Name="HastaneId" ColumnName="HastaneId" />
+                <ScalarProperty Name="HastaId" ColumnName="HastaId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="receteler">
+            <EntityTypeMapping TypeName="HRYSModel.receteler">
+              <MappingFragment StoreEntitySet="receteler">
+                <ScalarProperty Name="Tedavi" ColumnName="Tedavi" />
+                <ScalarProperty Name="MuayeneKayıtId" ColumnName="MuayeneKayıtId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="roller">
+            <EntityTypeMapping TypeName="HRYSModel.roller">
+              <MappingFragment StoreEntitySet="roller">
+                <ScalarProperty Name="Ad" ColumnName="Ad" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="kullanicilar">
+            <EntityTypeMapping TypeName="HRYSModel.kullanicilar">
+              <MappingFragment StoreEntitySet="kullanicilar">
+                <ScalarProperty Name="RolId" ColumnName="RolId" />
+                <ScalarProperty Name="Parola" ColumnName="Parola" />
+                <ScalarProperty Name="Ad" ColumnName="Ad" />
+                <ScalarProperty Name="Kullanıcı_Adı" ColumnName="Kullanıcı_Adı" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
