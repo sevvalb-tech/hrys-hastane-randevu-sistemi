@@ -94,6 +94,8 @@ namespace HRYS
 
         public void TabloYenile(List<hastalar> DbList = null)
         {
+            dataGridView1.CurrentCell = null;
+            dataGridView1.DataSource = null;
             dataGridView1.Columns.Clear();
 
             if (GirisYapanRolId == 1) //doktor girisi
@@ -284,9 +286,12 @@ namespace HRYS
                         _db.hastalar.Remove(hasta);
                         _db.SaveChanges();
                         MessageBox.Show("Hasta silindi.");
+                        FormuTemizle();
                         TabloYenile();
                     }
                 }
+
+                return;
             }
 
             if (dataGridView1.Columns[e.ColumnIndex].HeaderText == "Güncelle")
