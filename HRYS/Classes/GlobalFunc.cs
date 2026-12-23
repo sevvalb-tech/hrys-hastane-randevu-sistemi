@@ -21,10 +21,7 @@ namespace HRYS
             cmb.DisplayMember = "Ad";
             cmb.ValueMember = "Id";
 
-            if (id == 0)
-                cmb.Text = "Seçiniz";
-            else
-                cmb.SelectedValue = id;
+            SecimAyarla(cmb, id);
         }
 
         public void HastaneDoldur(ComboBox cmb, int id = 0)
@@ -35,10 +32,7 @@ namespace HRYS
             cmb.DisplayMember = "Ad";
             cmb.ValueMember = "Id";
           
-            if (id == 0)
-                cmb.Text = "Seçiniz";
-            else
-                cmb.SelectedValue = id;
+            SecimAyarla(cmb, id);
         }
        
         public void PoliklinikDoldur(ComboBox cmb, int id = 0)
@@ -48,10 +42,7 @@ namespace HRYS
             cmb.DisplayMember = "Ad";
             cmb.ValueMember = "Id";
 
-            if (id == 0)
-                cmb.Text = "Seçiniz";
-            else
-                cmb.SelectedValue = id;
+            SecimAyarla(cmb, id);
         }
 
         
@@ -64,10 +55,21 @@ namespace HRYS
             cmb.DisplayMember = "AdSoyad";
             cmb.ValueMember = "Id";
 
+            SecimAyarla(cmb, id);
+        }
+
+        // id 0 ise listeden hiçbir şey seçili gelmez, kullanıcı seçim yapmak zorunda kalır
+        private void SecimAyarla(ComboBox cmb, int id)
+        {
             if (id == 0)
+            {
+                cmb.SelectedIndex = -1;
                 cmb.Text = "Seçiniz";
+            }
             else
+            {
                 cmb.SelectedValue = id;
+            }
         }
 
         public string SifreyiMD5Yap(string metin)

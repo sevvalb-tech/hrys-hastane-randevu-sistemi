@@ -46,14 +46,45 @@ namespace HRYS
             {               
                 muayeneEtToolStripMenuItem.Visible = false;
 
-                var girisYapanHasta = _db.hastalar.FirstOrDefault(h => h.AdSoyad == GirisYapanKullaniciAdi);
+                HastaKendiKaydiniYukle();
+            }
+        }
 
-                if (girisYapanHasta != null)
-                {   
-                    HastaFormuDoldur(girisYapanHasta);//sarı yer
+        // Giriş yapan kişinin görebileceği hastalar: doktor kendi randevularındakileri, hasta yalnızca kendini görür
+        private IQueryable<hastalar> ErisilebilirHastalar()
+        {
+            if (GirisYapanRolId == 1)
+            {
+                return _db.randevular
+                          .Where(r => r.doktorlar.AdSoyad == GirisYapanKullaniciAdi)
+                          .Select(r => r.hastalar)
+                          .Distinct();
+            }
 
-                    button2.Text = "GÜNCELLE";
-                }
+            if (GirisYapanRolId == 2)
+            {
+                return _db.hastalar.Where(h => h.AdSoyad == GirisYapanKullaniciAdi);
+            }
+
+            return _db.hastalar;
+        }
+
+        // Hasta, formda yalnızca kendi kaydını oluşturabilir veya güncelleyebilir
+        private void HastaKendiKaydiniYukle()
+        {
+            textBox2.ReadOnly = true;
+
+            var girisYapanHasta = ErisilebilirHastalar().FirstOrDefault();
+
+            if (girisYapanHasta != null)
+            {
+                HastaFormuDoldur(girisYapanHasta);//sarı yer
+
+                button2.Text = "GÜNCELLE";
+            }
+            else
+            {
+                textBox2.Text = GirisYapanKullaniciAdi;
             }
         }
 
@@ -96,7 +127,7 @@ namespace HRYS
             {                
                 if (DbList == null)
                 {
-                    DbList = _db.hastalar.ToList();
+                    DbList = ErisilebilirHastalar().ToList();
                 }
 
                 List<HastaListVM> list = new List<HastaListVM>();
@@ -118,11 +149,14 @@ namespace HRYS
                 if (dataGridView1.Columns["Id"] != null) dataGridView1.Columns["Id"].Visible = false;
                 if (dataGridView1.Columns["KanGrubuId"] != null) dataGridView1.Columns["KanGrubuId"].Visible = false;
 
-                DataGridViewButtonColumn btnSil = new DataGridViewButtonColumn();
-                btnSil.Text = "Hasta Sil";
-                btnSil.HeaderText = "Sil";
-                btnSil.UseColumnTextForButtonValue = true;
-                dataGridView1.Columns.Add(btnSil);
+                if (GirisYapanRolId != 2) // Hasta kayıt silemez
+                {
+                    DataGridViewButtonColumn btnSil = new DataGridViewButtonColumn();
+                    btnSil.Text = "Hasta Sil";
+                    btnSil.HeaderText = "Sil";
+                    btnSil.UseColumnTextForButtonValue = true;
+                    dataGridView1.Columns.Add(btnSil);
+                }
             }
 
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells;
@@ -174,6 +208,11 @@ namespace HRYS
 
             FormuTemizle();
             TabloYenile();
+
+            if (GirisYapanRolId == 2)
+            {
+                HastaKendiKaydiniYukle();
+            }
         }
 
         //yükle butonu
@@ -302,19 +341,7 @@ namespace HRYS
         //arama butonu
         private void button4_Click_1(object sender, EventArgs e)
         {           
-            var dbList = _db.hastalar.ToList();
-            if (GirisYapanRolId == 1)
-            {
-                var doktor = _db.doktorlar.FirstOrDefault(d => d.AdSoyad == GirisYapanKullaniciAdi);
-                if (doktor != null)
-                {
-                    dbList = _db.randevular.Where(r => r.DoktorId == doktor.Id).Select(r => r.hastalar).Distinct().ToList();
-                }
-                else
-                {
-                    dbList = new List<hastalar>();
-                }
-            }
+            var dbList = ErisilebilirHastalar().ToList();
 
             if (textBox5.Text.Length > 0)
             {
@@ -488,27 +515,7 @@ namespace HRYS
                     document.Add(new iText.Layout.Element.Paragraph("\n"));
 
                     
-                    List<hastalar> tumHastalar;
-                    if (GirisYapanRolId == 1)
-                    {
-                        var doktor = _db.doktorlar.FirstOrDefault(d => d.AdSoyad == GirisYapanKullaniciAdi);
-                        if (doktor != null)
-                        {
-                            tumHastalar = _db.randevular
-                                             .Where(r => r.DoktorId == doktor.Id)
-                                             .Select(r => r.hastalar)
-                                             .Distinct()
-                                             .ToList();
-                        }
-                        else
-                        {
-                            tumHastalar = new List<hastalar>();
-                        }
-                    }
-                    else
-                    {
-                        tumHastalar = _db.hastalar.ToList();
-                    }
+                    List<hastalar> tumHastalar = ErisilebilirHastalar().ToList();
 
                     foreach (var hasta in tumHastalar)
                     {
