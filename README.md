@@ -4,9 +4,9 @@ C# Windows Forms ve SQL Server ile geliştirilmiş masaüstü hastane randevu y�
 
 ## Özellikler
 
-- Rol bazlı giriş ve kullanıcı kaydı (doktor, hasta)
-- Hasta ekleme, güncelleme ve fotoğraf yükleme
-- Hastanın yalnızca kendi kaydını, doktorun yalnızca kendi hastalarını görebilmesi
+- Rol bazlı giriş (sekreter, doktor, hasta)
+- Hasta ekleme, güncelleme, silme ve fotoğraf yükleme
+- Sekreterin tüm hastaları, doktorun kendi hastalarını, hastanın ise yalnızca kendi kaydını görebilmesi
 - TC, ad, kan grubu ve doğum tarihi aralığına göre arama
 - Hastane ve polikliniğe göre doktor filtreleyerek randevu oluşturma
 - Doktorun yalnızca kendi randevularında tanı ve tedavi kaydı girebilmesi
@@ -34,6 +34,7 @@ Gerekenler: Windows, Visual Studio (.NET masaüstü geliştirme), SQL Server Exp
 
 | Rol | Kullanıcı adı |
 | --- | --- |
+| Sekreter | `sekreter` |
 | Doktor | `doktor` |
 | Hasta | `hasta` |
 

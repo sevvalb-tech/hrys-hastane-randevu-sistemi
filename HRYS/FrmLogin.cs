@@ -153,7 +153,7 @@ namespace HRYS
 
             Label lblKayitRol = new Label() { Text = "Rol Seçiniz:", Location = new Point(40, 30), AutoSize = true };
             cmbKayitRol = new ComboBox() { Location = new Point(40, 50), Width = 250, DropDownStyle = ComboBoxStyle.DropDownList };
-            cmbKayitRol.DataSource = _db.roller.ToList();
+            cmbKayitRol.DataSource = _db.roller.Where(r => r.Id != 3).ToList(); // Sekreter hesabı buradan açılamaz
             cmbKayitRol.DisplayMember = "Ad";
             cmbKayitRol.ValueMember = "Id";
 

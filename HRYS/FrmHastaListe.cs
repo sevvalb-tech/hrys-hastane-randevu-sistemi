@@ -48,9 +48,13 @@ namespace HRYS
 
                 HastaKendiKaydiniYukle();
             }
+            else if (GirisYapanRolId == 3) // Sekreterse
+            {
+                muayeneEtToolStripMenuItem.Visible = false;
+            }
         }
 
-        // Giriş yapan kişinin görebileceği hastalar: doktor kendi randevularındakileri, hasta yalnızca kendini görür
+        // Giriş yapan kişinin görebileceği hastalar: doktor kendi randevularındakileri, hasta yalnızca kendini, sekreter herkesi görür
         private IQueryable<hastalar> ErisilebilirHastalar()
         {
             if (GirisYapanRolId == 1)
@@ -263,6 +267,12 @@ namespace HRYS
             {
                 var id = dataGridView1.Rows[e.RowIndex].Cells["Id"].Value.ToString();
                 int hastaId = Convert.ToInt32(id);
+
+                if (_db.randevular.Any(r => r.HastaId == hastaId))
+                {
+                    MessageBox.Show("Randevu kaydı olan hasta silinemez.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
 
                 DialogResult secim = MessageBox.Show("Bu hastayı silmek istediğinize emin misiniz?", "Hasta Sil", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 

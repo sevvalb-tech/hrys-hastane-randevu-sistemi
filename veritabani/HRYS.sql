@@ -98,8 +98,8 @@ FROM dbo.randevular r
     INNER JOIN dbo.poliklinikler p ON d.PoliklinikId = p.Id;
 GO
 
--- Uygulama rol numaralarını sabit kullanır: 1 = doktor, 2 = hasta
-INSERT INTO dbo.roller (Id, Ad) VALUES (1, N'Doktor'), (2, N'Hasta');
+-- Uygulama rol numaralarını sabit kullanır: 1 = doktor, 2 = hasta, 3 = sekreter
+INSERT INTO dbo.roller (Id, Ad) VALUES (1, N'Doktor'), (2, N'Hasta'), (3, N'Sekreter');
 
 INSERT INTO dbo.[kan_grupları] (Id, Ad) VALUES
     (1, N'A Rh+'), (2, N'A Rh-'), (3, N'B Rh+'), (4, N'B Rh-'),
@@ -119,11 +119,12 @@ INSERT INTO dbo.hastalar (AdSoyad, TC, [DoğumTarihi], KanGrubuId) VALUES
     (N'Örnek Hasta Bir', N'00000000011', '19900115', 1),
     (N'Örnek Hasta İki', N'00000000012', '20010620', 7);
 
--- Kullanıcının Ad alanı, doktorlar veya hastalar tablosundaki AdSoyad ile aynı olmalıdır.
--- Her iki örnek kullanıcının parolası: demo123
+-- Doktor ve hasta kullanıcılarında Ad alanı, doktorlar veya hastalar tablosundaki AdSoyad ile aynı olmalıdır.
+-- Örnek kullanıcıların parolası: demo123
 INSERT INTO dbo.kullanicilar ([Kullanıcı_Adı], Ad, Parola, RolId) VALUES
     (N'doktor', N'Örnek Doktor Bir', N'62cc2d8b4bf2d8728120d052163a77df', 1),
-    (N'hasta', N'Örnek Hasta Bir', N'62cc2d8b4bf2d8728120d052163a77df', 2);
+    (N'hasta', N'Örnek Hasta Bir', N'62cc2d8b4bf2d8728120d052163a77df', 2),
+    (N'sekreter', N'Örnek Sekreter', N'62cc2d8b4bf2d8728120d052163a77df', 3);
 
 INSERT INTO dbo.randevular (HastaId, HastaneId, DoktorId, RandevuTarihi) VALUES
     (1, 1, 1, '20260105 10:00'),
