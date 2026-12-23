@@ -28,14 +28,14 @@ CREATE TABLE dbo.poliklinikler (
 CREATE TABLE dbo.doktorlar (
     Id int NOT NULL PRIMARY KEY,
     AdSoyad nvarchar(50) NOT NULL,
-    TC nvarchar(11) NOT NULL,
+    TC nvarchar(11) NOT NULL CONSTRAINT IX_doktorlar UNIQUE,
     PoliklinikId int NOT NULL CONSTRAINT FK_doktorlar_poliklinikler REFERENCES dbo.poliklinikler(Id),
     HastaneId int NOT NULL CONSTRAINT FK_doktorlar_hastaneler REFERENCES dbo.hastaneler(Id)
 );
 CREATE TABLE dbo.hastalar (
     Id int IDENTITY(1,1) NOT NULL PRIMARY KEY,
     AdSoyad nvarchar(50) NOT NULL,
-    TC nvarchar(11) NOT NULL,
+    TC nvarchar(11) NOT NULL CONSTRAINT IX_hastalar UNIQUE,
     [DoğumTarihi] date NOT NULL,
     KanGrubuId int NOT NULL CONSTRAINT [FK_hastalar_kan_grupları] REFERENCES dbo.[kan_grupları](Id)
 );
@@ -63,6 +63,39 @@ CREATE TABLE dbo.receteler (
     [MuayeneKayıtId] int NOT NULL CONSTRAINT FK_receteler_muayenekayit REFERENCES dbo.muayenekayit(Id),
     Tedavi nvarchar(50) NULL
 );
+GO
+
+-- Doktorun verilen tarih ve saatte müsait olup olmadığını döndürür (1 = müsait)
+CREATE FUNCTION dbo.fn_DoktorMusaitMi
+(
+    @DoktorId int,
+    @TarihSaat datetime
+)
+RETURNS bit
+AS
+BEGIN
+    DECLARE @Uygun bit = 1;
+
+    IF EXISTS (
+        SELECT 1
+        FROM dbo.randevular
+        WHERE DoktorId = @DoktorId
+          AND RandevuTarihi = @TarihSaat
+    )
+        SET @Uygun = 0;
+
+    RETURN @Uygun;
+END;
+GO
+
+-- Randevuları doktor, hasta ve poliklinik adlarıyla listeler
+CREATE VIEW dbo.DoktorBazli
+AS
+SELECT d.AdSoyad AS Doktor, r.RandevuTarihi, h.AdSoyad AS Hasta, p.Ad AS Poliklinik
+FROM dbo.randevular r
+    INNER JOIN dbo.doktorlar d ON r.DoktorId = d.Id
+    INNER JOIN dbo.hastalar h ON r.HastaId = h.Id
+    INNER JOIN dbo.poliklinikler p ON d.PoliklinikId = p.Id;
 GO
 
 -- Uygulama rol numaralarını sabit kullanır: 1 = doktor, 2 = hasta
